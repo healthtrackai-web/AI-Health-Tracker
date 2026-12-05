@@ -19,21 +19,69 @@ function selectEnergy(button) {
     button.classList.add("selected");
 }
 function submitCheckin() {
-
     const sleep = document.getElementById("sleep").value;
     const water = document.getElementById("water").value;
     const symptoms = document.getElementById("symptoms").value;
 
     const moodButton = document.querySelector(".mood-button.selected");
-    const mood = moodButton ? moodButton.textContent.trim() : "Not selected";
-
     const energyButton = document.querySelector(".energy-button.selected");
-    const energy = energyButton ? energyButton.textContent.trim() : "Not selected";
 
     if (!moodButton) {
-    alert("Please select your mood first 😊");
-    return;
+        alert("Please select your mood first 😊");
+        return;
+    }
+
+    if (!energyButton) {
+        alert("Please select your energy level ⚡");
+        return;
+    }
+
+    const healthData = {
+        mood: moodButton.textContent.trim(),
+        sleep: sleep,
+        water: water,
+        energy: energyButton.textContent.trim(),
+        symptoms: symptoms
+    };
+
+    // Save latest check-in
+    localStorage.setItem("healthData", JSON.stringify(healthData));
+
+    // Save check-in history
+    let history = JSON.parse(localStorage.getItem("healthHistory")) || [];
+
+    history.push({
+        ...healthData,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("healthHistory", JSON.stringify(history));
+    localStorage.setItem("aiLoading", "true");
+
+    // Show success notification
+    const successModal = document.getElementById("success-modal");
+    const successDetails = document.getElementById("success-details");
+
+    if (!successModal || !successDetails) {
+        alert("Your check-in has been saved! 😊");
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    successDetails.textContent =
+        `😊 Mood: ${healthData.mood}\n` +
+        `😴 Sleep: ${sleep} hours\n` +
+        `💧 Water: ${water} glasses\n` +
+        `⚡ Energy: ${healthData.energy}\n` +
+        `📝 Symptoms: ${symptoms || "None"}`;
+
+    successModal.style.display = "flex";
 }
+
+function closeSuccessModal() {
+    window.location.href = "dashboard.html";
+
+
 
 if (!energyButton) {
     alert("Please select your energy level ⚡");
