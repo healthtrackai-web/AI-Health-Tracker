@@ -246,3 +246,61 @@ function loadHealthHistory() {
 }
 
 loadHealthHistory();
+// TRANSLATE AI HEALTH INSIGHT
+
+function translateInsight() {
+    const insightElement = document.getElementById("ai-insight");
+    const translateButton = document.getElementById("translate-btn");
+
+    if (!insightElement || !translateButton) return;
+
+    // Save original English insight
+    if (!insightElement.dataset.original) {
+        insightElement.dataset.original = insightElement.textContent;
+    }
+
+    const translations = {
+        "💚 Your mood seems a little low today. Take some time for yourself and do something that helps you feel comfortable.":
+        "💚 Suasana hatimu tampaknya sedang kurang baik hari ini. Luangkan waktu untuk dirimu sendiri dan lakukan sesuatu yang membuatmu nyaman.",
+
+        "🌿 It seems like you're feeling frustrated today. Taking a short break and giving yourself some quiet time may help.":
+        "🌿 Sepertinya kamu sedang merasa frustrasi hari ini. Beristirahat sejenak dan meluangkan waktu untuk menenangkan diri mungkin dapat membantu.",
+
+        "✨ Your mood looks positive today! Keep doing things that support your well-being.":
+        "✨ Suasana hatimu terlihat positif hari ini! Terus lakukan hal-hal yang mendukung kesejahteraanmu.",
+
+        "⚡ Your energy level is low today. Try to give yourself enough time to rest and recharge.":
+        "⚡ Tingkat energimu sedang rendah hari ini. Cobalah meluangkan waktu yang cukup untuk beristirahat dan memulihkan energi.",
+
+        "😴 You may need more rest. Try to maintain a regular sleep schedule.":
+        "😴 Kamu mungkin membutuhkan lebih banyak istirahat. Cobalah menjaga jadwal tidur yang teratur.",
+
+        "💧 Your water intake is a little low. Remember to drink water regularly throughout the day.":
+        "💧 Asupan air minummu sedikit rendah. Ingatlah untuk minum air secara teratur sepanjang hari.",
+
+        "🌿 You mentioned feeling some symptoms today. Pay attention to how you feel and give yourself time to rest.":
+        "🌿 Kamu menyebutkan beberapa keluhan hari ini. Perhatikan kondisi tubuhmu dan berikan waktu untuk beristirahat.",
+
+        "✨ Your daily wellness looks fairly balanced today. Keep taking care of yourself and maintaining healthy habits!":
+        "✨ Kondisi keseharianmu terlihat cukup seimbang hari ini. Terus jaga dirimu dan pertahankan kebiasaan sehat!"
+    };
+
+    const originalText = insightElement.dataset.original;
+
+    if (translateButton.dataset.language !== "id") {
+        let translatedText = originalText;
+
+        Object.entries(translations).forEach(([english, indonesian]) => {
+            translatedText = translatedText.replace(english, indonesian);
+        });
+
+        insightElement.textContent = translatedText;
+        translateButton.textContent = "🌐 Translate to English";
+        translateButton.dataset.language = "id";
+
+    } else {
+        insightElement.textContent = originalText;
+        translateButton.textContent = "🌐 Translate to Indonesian";
+        translateButton.dataset.language = "en";
+    }
+}
