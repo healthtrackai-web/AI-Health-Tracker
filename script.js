@@ -80,47 +80,6 @@ function submitCheckin() {
 
 function closeSuccessModal() {
     window.location.href = "dashboard.html";
-
-
-
-if (!energyButton) {
-    alert("Please select your energy level ⚡");
-    return;
-}
- const healthData = {
-    mood: mood,
-    sleep: sleep,
-    water: water,
-    energy: energy,
-    symptoms: symptoms
-};
-localStorage.setItem("healthData", JSON.stringify(healthData));
-let history = JSON.parse(localStorage.getItem("healthHistory")) || [];
-
-history.push({
-    ...healthData,
-    date: new Date().toLocaleString()
-});
-
-localStorage.setItem("healthHistory", JSON.stringify(history));
-localStorage.setItem("aiLoading", "true");
-
-// Show custom success notification
-const successModal = document.getElementById("success-modal");
-const successDetails = document.getElementById("success-details");
-
-successDetails.innerHTML = `
-    <p>😊 Mood: ${mood}</p>
-    <p>😴 Sleep: ${sleep} hours</p>
-    <p>💧 Water: ${water} glasses</p>
-    <p>⚡ Energy: ${energy}</p>
-    <p>📝 Symptoms: ${symptoms || "None"}</p>
-`;
-
-successModal.style.display = "flex";
-function closeSuccessModal() {
-    window.location.href = "dashboard.html";
-}
 }
 function loadDashboard() {
 
