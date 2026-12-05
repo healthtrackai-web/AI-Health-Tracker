@@ -954,12 +954,3 @@ body,
         transform: translateY(0);
     }
 }
-/* SIDEBAR LOGO */
-
-.sidebar-logo {
-    width: 180px;
-    height: auto;
-    display: block;
-    margin: 10px auto 30px;
-    object-fit: contain;
-}
