@@ -617,7 +617,7 @@ body {
     margin: 0;
     min-height: 100vh;
     font-family: Arial, sans-serif;
-    background-color: #f5f9f6;
+    background-color: #C8DFC5;
 }
 
 .sidebar {
@@ -838,4 +838,57 @@ body {
     .login-card {
         padding: 23px;
     }
+}
+
+/* GLOBAL BUTTON INTERACTION */
+
+button,
+.btn,
+a.button {
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Saat kursor diarahkan ke tombol */
+button:hover,
+.btn:hover,
+a.button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
+    box-shadow: 0 5px 12px rgba(50, 100, 70, 0.15);
+}
+
+/* Saat tombol diklik */
+button:active,
+.btn:active,
+a.button:active {
+    transform: scale(0.90);
+    box-shadow: none;
+}
+
+
+/* Saat tombol dipilih dengan keyboard */
+button:focus-visible,
+.btn:focus-visible,
+a.button:focus-visible {
+    outline: 3px solid rgba(76, 145, 105, 0.35);
+    outline-offset: 3px;
+}
+
+/* SOFT SAGE GREEN BACKGROUND */
+
+body {
+    background-color: #C8DFC5;
+}
+/* HEALTH TRACK AI - SAGE GREEN THEME */
+
+body,
+.login-page,
+.checkin-page,
+.dashboard-page {
+    background-color: #C8DFC5;
 }
