@@ -892,3 +892,65 @@ body,
 .dashboard-page {
     background-color: #C8DFC5;
 }
+/* SUCCESS NOTIFICATION */
+
+.success-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 61, 53, 0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.success-modal-content {
+    background: #F8FBF7;
+    color: #1F3D35;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(31, 61, 53, 0.18);
+    border: 2px solid #C8DFC5;
+    animation: modalAppear 0.3s ease;
+}
+
+.success-modal-content h2 {
+    color: #3F8067;
+    margin-bottom: 12px;
+}
+
+.success-modal-content p {
+    color: #355C4B;
+    text-align: left;
+    margin: 10px 0;
+}
+
+.success-modal-content button {
+    background: #579B80;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    margin-top: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.success-modal-content button:hover {
+    background: #3F8067;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

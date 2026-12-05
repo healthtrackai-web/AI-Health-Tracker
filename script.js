@@ -56,15 +56,23 @@ history.push({
 
 localStorage.setItem("healthHistory", JSON.stringify(history));
 localStorage.setItem("aiLoading", "true");
-window.location.href = "dashboard.html";
-    alert(
-        "Your check-in has been recorded! 😊\n\n" +
-        "Mood: " + mood + "\n" +
-        "Sleep: " + sleep + " hours\n" +
-        "Water: " + water + " glasses\n" +
-        "Energy: " + energy + "\n" +
-        "Symptoms: " + symptoms
-    );
+
+// Show custom success notification
+const successModal = document.getElementById("success-modal");
+const successDetails = document.getElementById("success-details");
+
+successDetails.innerHTML = `
+    <p>😊 Mood: ${mood}</p>
+    <p>😴 Sleep: ${sleep} hours</p>
+    <p>💧 Water: ${water} glasses</p>
+    <p>⚡ Energy: ${energy}</p>
+    <p>📝 Symptoms: ${symptoms || "None"}</p>
+`;
+
+successModal.style.display = "flex";
+function closeSuccessModal() {
+    window.location.href = "dashboard.html";
+}
 }
 function loadDashboard() {
 
