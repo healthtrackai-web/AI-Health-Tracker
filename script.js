@@ -333,6 +333,7 @@ function loadWeeklyRecap() {
 
     console.log("Semua riwayat:", history);
 console.log("Tanggal hari ini:", today);
+
     const weeklyData = history.filter(entry => {
     const datePart = entry.date.split(",")[0];
     const parts = datePart.split("/");
@@ -414,10 +415,19 @@ console.log("Tanggal hari ini:", today);
         </div>
 
         <div class="weekly-conclusion">
-            <h3>Weekly Conclusion</h3>
-            <p>${conclusion}</p>
-            <p>This recap is based on your recorded check-ins and is not a medical diagnosis.</p>
-        </div>
+    <h3>Weekly Conclusion</h3>
+    <p><strong>English:</strong> ${conclusion}</p>
+    <p><strong>Bahasa Indonesia:</strong> ${
+        parseFloat(averageSleep) < 7
+            ? "Rata-rata waktu tidurmu kurang dari 7 jam. Cobalah menjaga jadwal tidur yang teratur."
+            : "Rata-rata waktu tidurmu mencapai setidaknya 7 jam. Pertahankan rutinitas istirahat yang teratur."
+    }</p>
+    <p class="disclaimer">
+        This recap is based on your recorded check-ins and is not a medical diagnosis.
+        <br>
+        Ringkasan ini berdasarkan catatan check-in dan bukan merupakan diagnosis medis.
+    </p>
+</div>
     `;
 }
 
