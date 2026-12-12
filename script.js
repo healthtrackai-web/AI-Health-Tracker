@@ -399,7 +399,13 @@ console.log("Tanggal hari ini:", today);
     } else {
         conclusion = "Your average sleep duration is at least 7 hours. Keep maintaining a consistent rest routine.";
     }
+let indonesianConclusion = "";
 
+if (parseFloat(averageSleep) < 7) {
+    indonesianConclusion = "Rata-rata waktu tidurmu kurang dari 7 jam. Cobalah menjaga jadwal tidur yang teratur.";
+} else {
+    indonesianConclusion = "Rata-rata waktu tidurmu mencapai setidaknya 7 jam. Pertahankan rutinitas istirahat yang teratur.";
+}
     recapContainer.innerHTML = `
         <div class="weekly-stats">
             <p><strong>Total Check-ins:</strong> ${weeklyData.length}</p>
@@ -416,12 +422,11 @@ console.log("Tanggal hari ini:", today);
 
         <div class="weekly-conclusion">
     <h3>Weekly Conclusion</h3>
+
     <p><strong>English:</strong> ${conclusion}</p>
-    <p><strong>Bahasa Indonesia:</strong> ${
-        parseFloat(averageSleep) < 7
-            ? "Rata-rata waktu tidurmu kurang dari 7 jam. Cobalah menjaga jadwal tidur yang teratur."
-            : "Rata-rata waktu tidurmu mencapai setidaknya 7 jam. Pertahankan rutinitas istirahat yang teratur."
-    }</p>
+
+    <p><strong>Bahasa Indonesia:</strong> ${indonesianConclusion}</p>
+
     <p class="disclaimer">
         This recap is based on your recorded check-ins and is not a medical diagnosis.
         <br>
