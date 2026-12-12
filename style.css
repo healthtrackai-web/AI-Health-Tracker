@@ -1073,3 +1073,14 @@ body {
 .home-container {
     margin-top: 80px;
 }
+/* HOME - CENTER POSITION */
+
+body:has(.sidebar) .main-content {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
