@@ -1084,3 +1084,10 @@ body:has(.sidebar) .main-content {
     padding-top: 20px;
     padding-bottom: 20px;
 }
+/* CENTER SUCCESS NOTIFICATION TEXT */
+
+.success-modal-content p {
+    text-align: center;
+    margin: 10px auto;
+    line-height: 1.6;
+}
