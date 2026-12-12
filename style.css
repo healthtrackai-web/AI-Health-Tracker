@@ -1033,3 +1033,9 @@ body,
 body {
     font-family: 'Poppins', sans-serif;
 }
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
