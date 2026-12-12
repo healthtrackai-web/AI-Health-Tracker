@@ -954,3 +954,76 @@ body,
         transform: translateY(0);
     }
 }
+
+/* WEEKLY HEALTH RECAP */
+
+.weekly-recap {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 28px;
+    background: #F8FBF7;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(31, 61, 53, 0.08);
+    text-align: left;
+}
+
+.weekly-recap h2 {
+    color: #285b49;
+    font-size: 26px;
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+.weekly-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.weekly-stats p {
+    background: #E7F0E5;
+    padding: 18px;
+    margin: 0;
+    border-radius: 14px;
+    color: #365b4b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.weekly-symptoms,
+.weekly-conclusion {
+    background: #F0F5EE;
+    padding: 20px;
+    margin-top: 16px;
+    border-radius: 14px;
+}
+
+.weekly-symptoms h3,
+.weekly-conclusion h3 {
+    color: #285b49;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.weekly-symptoms p,
+.weekly-conclusion p {
+    color: #52665b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+@media (max-width: 600px) {
+    .weekly-recap {
+        padding: 18px;
+    }
+
+    .weekly-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .weekly-recap h2 {
+        font-size: 22px;
+    }
+}
