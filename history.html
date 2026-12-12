@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Track AI | Health History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="history-page"></body>
+
+    <aside class="sidebar">
+        <h2>💚 HEALTH TRACK AI</h2>
+
+        <nav>
+            <a href="index.html">🏠 Home</a>
+            <a href="checkin.html">📝 Daily Check-in</a>
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="history.html" class="active">📅 Health History</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+
+            <h1>📅 HEALTH HISTORY</h1>
+
+            <p class="dashboard-subtitle">
+                Review your previous daily wellness check-ins.
+            </p>
+
+            <div class="history-section">
+                <div id="health-history">
+                    <p>Your check-in history will appear here.</p>
+                </div>
+            </div>
+
+            <button onclick="window.location.href='dashboard.html'">
+                Back to Dashboard
+            </button>
+
+            <button onclick="window.location.href='checkin.html'">
+                New Check-in
+            </button>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
