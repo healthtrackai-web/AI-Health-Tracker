@@ -331,6 +331,8 @@ function loadWeeklyRecap() {
     sevenDaysAgo.setDate(today.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
 
+    console.log("Semua riwayat:", history);
+console.log("Tanggal hari ini:", today);
     const weeklyData = history.filter(entry => {
     const datePart = entry.date.split(",")[0];
     const parts = datePart.split("/");
