@@ -1039,3 +1039,33 @@ textarea,
 select {
     font-family: inherit;
 }
+/* REDUCE TOP SPACING ON ALL PAGES */
+
+body {
+    padding-top: 0;
+}
+
+.main-content {
+    padding-top: 20px;
+}
+
+.home-container {
+    margin-top: 20px;
+}
+
+.dashboard-container {
+    margin-top: 20px;
+}
+
+.checkin-container {
+    margin-top: 20px;
+}
+
+.checkin-page {
+    padding-top: 20px;
+}
+
+.history-section,
+.weekly-recap {
+    margin-top: 20px;
+}
