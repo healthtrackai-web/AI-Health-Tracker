@@ -319,3 +319,96 @@ function translateInsight() {
         translateButton.dataset.language = "en";
     }
 }
+function loadWeeklyRecap() {
+    const recapContainer = document.getElementById("weekly-summary");
+
+    if (!recapContainer) return;
+
+    const history = JSON.parse(localStorage.getItem("healthHistory")) || [];
+
+    const today = new Date();
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(today.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const weeklyData = history.filter(entry => {
+        const entryDate = new Date(entry.date);
+        return !isNaN(entryDate) &&
+            entryDate >= sevenDaysAgo &&
+            entryDate <= today;
+    });
+
+    if (weeklyData.length === 0) {
+        recapContainer.innerHTML = `
+            <p>No check-in data found in the last 7 days.</p>
+            <p>Start tracking your daily wellness to see your weekly recap!</p>
+        `;
+        return;
+    }
+
+    const average = values => {
+        const numbers = values
+            .map(value => parseFloat(value))
+            .filter(value => !isNaN(value));
+
+        if (numbers.length === 0) return "-";
+
+        return (numbers.reduce((a, b) => a + b, 0) / numbers.length)
+            .toFixed(1);
+    };
+
+    const mostFrequent = values => {
+        const counts = {};
+
+        values.forEach(value => {
+            if (value) {
+                counts[value] = (counts[value] || 0) + 1;
+            }
+        });
+
+        const result = Object.entries(counts)
+            .sort((a, b) => b[1] - a[1]);
+
+        return result.length ? result[0][0] : "-";
+    };
+
+    const averageSleep = average(weeklyData.map(entry => entry.sleep));
+    const averageWater = average(weeklyData.map(entry => entry.water));
+    const commonMood = mostFrequent(weeklyData.map(entry => entry.mood));
+    const commonEnergy = mostFrequent(weeklyData.map(entry => entry.energy));
+
+    const symptoms = weeklyData
+        .map(entry => entry.symptoms)
+        .filter(symptom => symptom && symptom.trim() !== "");
+
+    let conclusion = "Keep tracking your daily wellness to understand your habits over time.";
+
+    if (parseFloat(averageSleep) < 7) {
+        conclusion = "Your average sleep duration is relatively low. Try to maintain a consistent sleep schedule.";
+    } else {
+        conclusion = "Your average sleep duration is at least 7 hours. Keep maintaining a consistent rest routine.";
+    }
+
+    recapContainer.innerHTML = `
+        <div class="weekly-stats">
+            <p><strong>Total Check-ins:</strong> ${weeklyData.length}</p>
+            <p><strong>Average Sleep:</strong> ${averageSleep} hours</p>
+            <p><strong>Average Water:</strong> ${averageWater}</p>
+            <p><strong>Most Frequent Mood:</strong> ${commonMood}</p>
+            <p><strong>Most Frequent Energy:</strong> ${commonEnergy}</p>
+        </div>
+
+        <div class="weekly-symptoms">
+            <h3>Symptom Recap</h3>
+            <p>${symptoms.length ? symptoms.join(", ") : "No symptoms recorded."}</p>
+        </div>
+
+        <div class="weekly-conclusion">
+            <h3>Weekly Conclusion</h3>
+            <p>${conclusion}</p>
+            <p>This recap is based on your recorded check-ins and is not a medical diagnosis.</p>
+        </div>
+    `;
+}
+
+loadWeeklyRecap();
