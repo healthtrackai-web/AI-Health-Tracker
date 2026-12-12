@@ -332,11 +332,19 @@ function loadWeeklyRecap() {
     sevenDaysAgo.setHours(0, 0, 0, 0);
 
     const weeklyData = history.filter(entry => {
-        const entryDate = new Date(entry.date);
-        return !isNaN(entryDate) &&
-            entryDate >= sevenDaysAgo &&
-            entryDate <= today;
-    });
+    const datePart = entry.date.split(",")[0];
+    const parts = datePart.split("/");
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]) - 1;
+    const year = Number(parts[2]);
+
+    const entryDate = new Date(year, month, day);
+
+    return !isNaN(entryDate.getTime()) &&
+        entryDate >= sevenDaysAgo &&
+        entryDate <= today;
+});
 
     if (weeklyData.length === 0) {
         recapContainer.innerHTML = `
